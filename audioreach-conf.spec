@@ -118,10 +118,15 @@ install -m 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/acdbdata/QCM6490_IDP/works
 %{_sysconfdir}/acdbdata/X1E80100/acdb_cal.acdb
 %{_sysconfdir}/acdbdata/X1E80100/workspaceFileXml.qwsp
 
-# ---- NORD_RIDE_SX ----
-%dir %{_sysconfdir}/acdbdata/NORD_RIDE_SX
-%{_sysconfdir}/acdbdata/NORD_RIDE_SX/acdb_cal.acdb
-%{_sysconfdir}/acdbdata/NORD_RIDE_SX/workspaceFileXml.qwsp
+# ---- NORD_RIDE ----
+%dir %{_sysconfdir}/acdbdata/NORD_RIDE
+%{_sysconfdir}/acdbdata/NORD_RIDE/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/NORD_RIDE/workspaceFileXml.qwsp
+
+# ---- NORD_RRD ----
+%dir %{_sysconfdir}/acdbdata/NORD_RRD
+%{_sysconfdir}/acdbdata/NORD_RRD/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/NORD_RRD/workspaceFileXml.qwsp
 
 # ---- shikra CQS ----
 %dir %{_sysconfdir}/acdbdata/shikra_cqs_evk
