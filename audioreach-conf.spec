@@ -138,6 +138,31 @@ install -m 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/acdbdata/QCM6490_IDP/works
 %{_sysconfdir}/acdbdata/shikra_iqs_evk/acdb_cal.acdb
 %{_sysconfdir}/acdbdata/shikra_iqs_evk/workspaceFileXml.qwsp
 
+# ---- HAWI ----
+%dir %{_sysconfdir}/acdbdata/HAWI
+%{_sysconfdir}/acdbdata/HAWI/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/HAWI/workspaceFileXml.qwsp
+
+# ---- MAILI ----
+%dir %{_sysconfdir}/acdbdata/MAILI
+%{_sysconfdir}/acdbdata/MAILI/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/MAILI/workspaceFileXml.qwsp
+
+# ---- arduino_monza ----
+%dir %{_sysconfdir}/acdbdata/arduino_monza
+%{_sysconfdir}/acdbdata/arduino_monza/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/arduino_monza/workspaceFileXml.qwsp
+
+# ---- monaco_gertrude ----
+%dir %{_sysconfdir}/acdbdata/monaco_gertrude
+%{_sysconfdir}/acdbdata/monaco_gertrude/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/monaco_gertrude/workspaceFileXml.qwsp
+
+# ---- qcs615 sound card ----
+%dir %{_sysconfdir}/acdbdata/qcs615_snd_card
+%{_sysconfdir}/acdbdata/qcs615_snd_card/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/qcs615_snd_card/workspaceFileXml.qwsp
+
 # card-defs.xml is installed to $(sysconfdir) — last board's install wins
 %{_sysconfdir}/card-defs.xml
 
