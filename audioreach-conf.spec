@@ -2,7 +2,7 @@
 %global release_num 1
 
 Name:           audioreach-conf
-Version:        1.1.3
+Version:        1.3.0
 Release:        %{release_num}%{?dist}
 Summary:        AudioReach configuration files
 License:        BSD-3-Clause
@@ -118,10 +118,15 @@ install -m 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/acdbdata/QCM6490_IDP/works
 %{_sysconfdir}/acdbdata/X1E80100/acdb_cal.acdb
 %{_sysconfdir}/acdbdata/X1E80100/workspaceFileXml.qwsp
 
-# ---- NORD_RIDE_SX ----
-%dir %{_sysconfdir}/acdbdata/NORD_RIDE_SX
-%{_sysconfdir}/acdbdata/NORD_RIDE_SX/acdb_cal.acdb
-%{_sysconfdir}/acdbdata/NORD_RIDE_SX/workspaceFileXml.qwsp
+# ---- NORD_RIDE ----
+%dir %{_sysconfdir}/acdbdata/NORD_RIDE
+%{_sysconfdir}/acdbdata/NORD_RIDE/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/NORD_RIDE/workspaceFileXml.qwsp
+
+# ---- NORD_RRD ----
+%dir %{_sysconfdir}/acdbdata/NORD_RRD
+%{_sysconfdir}/acdbdata/NORD_RRD/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/NORD_RRD/workspaceFileXml.qwsp
 
 # ---- shikra CQS ----
 %dir %{_sysconfdir}/acdbdata/shikra_cqs_evk
@@ -133,10 +138,41 @@ install -m 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/acdbdata/QCM6490_IDP/works
 %{_sysconfdir}/acdbdata/shikra_iqs_evk/acdb_cal.acdb
 %{_sysconfdir}/acdbdata/shikra_iqs_evk/workspaceFileXml.qwsp
 
+# ---- HAWI ----
+%dir %{_sysconfdir}/acdbdata/HAWI
+%{_sysconfdir}/acdbdata/HAWI/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/HAWI/workspaceFileXml.qwsp
+
+# ---- MAILI ----
+%dir %{_sysconfdir}/acdbdata/MAILI
+%{_sysconfdir}/acdbdata/MAILI/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/MAILI/workspaceFileXml.qwsp
+
+# ---- arduino_monza ----
+%dir %{_sysconfdir}/acdbdata/arduino_monza
+%{_sysconfdir}/acdbdata/arduino_monza/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/arduino_monza/workspaceFileXml.qwsp
+
+# ---- monaco_gertrude ----
+%dir %{_sysconfdir}/acdbdata/monaco_gertrude
+%{_sysconfdir}/acdbdata/monaco_gertrude/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/monaco_gertrude/workspaceFileXml.qwsp
+
+# ---- qcs615 sound card ----
+%dir %{_sysconfdir}/acdbdata/qcs615_snd_card
+%{_sysconfdir}/acdbdata/qcs615_snd_card/acdb_cal.acdb
+%{_sysconfdir}/acdbdata/qcs615_snd_card/workspaceFileXml.qwsp
+
 # card-defs.xml is installed to $(sysconfdir) — last board's install wins
 %{_sysconfdir}/card-defs.xml
 
 %changelog
+* Fri Dec 11 2026 Febin Francis <ffrancis@qti.qualcomm.com> - 1.3.0-1
+- Update to 1.3.0 (includes the unpackaged 1.2.0)
+- Package the ACDB directories of NORD_RRD, HAWI, MAILI, arduino_monza,
+  monaco_gertrude and qcs615_snd_card
+- Rename the NORD_RIDE_SX ACDB directory to NORD_RIDE
+
 * Tue Oct 27 2026 Febin Francis <ffrancis@qti.qualcomm.com> - 1.1.3-1
 - Update to 1.1.3
 - Add NORD_RIDE_SX and shikra CQS/IQS ACDB data
