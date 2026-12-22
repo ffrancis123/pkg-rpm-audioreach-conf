@@ -1,5 +1,5 @@
 %global debug_package %{nil}
-%global release_num 1
+%global release_num 2
 
 Name:           audioreach-conf
 Version:        1.3.0
@@ -8,8 +8,6 @@ Summary:        AudioReach configuration files
 License:        BSD-3-Clause
 URL:            https://github.com/AudioReach/audioreach-conf
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-Source1:        acdb_cal.acdb
-Source2:        workspaceFileXml.qwsp
 
 ExclusiveArch:  aarch64
 
@@ -45,11 +43,6 @@ autoreconf -fi
 install -m 0644 qcom/qli/qcm6490/card-defs.xml %{buildroot}%{_sysconfdir}/card-defs.xml
 
 find %{buildroot} -name '*.la' -delete
-
-install -m 0644 %{SOURCE1} %{buildroot}%{_sysconfdir}/acdbdata/QCS6490_RB3Gen2/acdb_cal.acdb
-install -m 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/acdbdata/QCS6490_RB3Gen2/workspaceFileXml.qwsp
-install -m 0644 %{SOURCE1} %{buildroot}%{_sysconfdir}/acdbdata/QCM6490_IDP/acdb_cal.acdb
-install -m 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/acdbdata/QCM6490_IDP/workspaceFileXml.qwsp
 
 %files
 %license LICENSE
@@ -167,6 +160,9 @@ install -m 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/acdbdata/QCM6490_IDP/works
 %{_sysconfdir}/card-defs.xml
 
 %changelog
+* Tue Dec 22 2026 Chiluka Rohith <rchiluka@qti.qualcomm.com> - 1.3.0-2
+- Drop the custom RB3Gen2/QCM6490 ACDB override files and use packaged data
+
 * Fri Dec 11 2026 Febin Francis <ffrancis@qti.qualcomm.com> - 1.3.0-1
 - Update to 1.3.0 (includes the unpackaged 1.2.0)
 - Package the ACDB directories of NORD_RRD, HAWI, MAILI, arduino_monza,
